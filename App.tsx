@@ -1,20 +1,20 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import Login from './src/screens/login';
+import Cadastro from './src/screens/Cadastro';
+import HomeScreen from './src/screens/HomeScreen';
+import Orcamentos from './src/screens/Orcamentos';
+import Clientes from './src/screens/Clientes';
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+  const [currentScreen, setCurrentScreen] = useState<'login' | 'cadastro' | 'HomeScreen' | 'Orcamentos' | 'Clientes'>('login');
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  if (currentScreen === 'HomeScreen') {
+    return <Clientes />;
+  } else if (currentScreen === 'login') {
+    return <Clientes />;
+    //return <Login onNavigate={() => setCurrentScreen('cadastro')} />;
+  } else {
+    return <Orcamentos />;
+    //return <Cadastro onNavigate={() => setCurrentScreen('login')} />;
+  }
+}
